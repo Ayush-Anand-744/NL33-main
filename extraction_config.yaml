@@ -1,0 +1,67 @@
+# ============================================================
+#  NL-33 Extraction Pipeline Configuration
+#  Edit this file before running: python3 pipeline.py
+#                              or: streamlit run nl33_extractor.py
+# ============================================================
+
+# Full path to the folder containing FY* subfolders
+base_path: "C:\\Users\\ayush\\Downloads\\All_NLs_Database\\ALL_NLs"
+
+# Fiscal years to process — list one or more
+fiscal_years:
+  # - FY2025
+  - FY_26_(2025-2026)
+
+quarters:
+  - Q1
+  - Q2
+  - Q3
+
+# Full path to the master Excel output file
+master_sheet_path: "C:\\Users\\ayush\\Downloads\\All_NLs_Database\\ALL_NLs\\NL33_Master.xlsx"
+
+# Full path to the processed log file (.json)
+# Do NOT delete this file between runs — it enables incremental extraction.
+processed_log_path: "C:\\Users\\ayush\\Downloads\\All_NLs_Database\\ALL_NLs\\.nl33_processed_log.json"
+
+# How to handle consolidated PDFs
+# 'dynamic' = scan pages using keyword detection to find the NL-33 section
+# 'skip'    = ignore all consolidated PDFs entirely
+consolidated_mode: skip
+
+# ============================================================
+#  KEYWORD DETECTION  (used in dynamic mode)
+# ============================================================
+
+nl33_keywords:
+  - "NL-33"
+  - "NL33"
+  - "REINSURANCE CEDED"
+  - "DETAILS OF REINSURANCE"
+  - "PROPORTIONAL"
+  - "FACULTATIVE"
+  - "OUTSIDE INDIA"
+  - "WITHIN INDIA"
+  - "GIC RE"
+
+# Minimum number of keywords that must match on a page for it to be
+# considered the start of the NL-33 section.
+nl33_keyword_min_matches: 4
+
+# ============================================================
+#  PER-COMPANY PAGE OVERRIDES  (optional)
+# ============================================================
+#
+# Use when dynamic detection fails for a specific company.
+# Pages are 1-indexed, both start and end are inclusive.
+#
+# Example:
+#   nl33_page_overrides:
+#     newindia:
+#       start: 7
+#       end: 7
+#
+nl33_page_overrides:
+  # newindia:
+  #   start: 7
+  #   end: 7
