@@ -253,6 +253,19 @@ _ALIASES: dict[str, str] = {
     "galaxy health": "galaxy", "galaxy_health": "galaxy",
     "narayana health": "narayana", "narayana_health": "narayana",
     "aicof": "aic",
+    "galaxyhealth": "galaxy",
+    "indusindgeneral": "indusind",
+    "libertygeneral": "liberty",
+    "magmageneral": "magma",
+    "magmahdigeneral": "magma",
+    "narayanahealth": "narayana",
+    "navigeneral": "navi",
+    "shriramgeneral": "shriram",
+    "nationalinsurance": "nic",
+    "nationalins": "nic",
+    "orientalinsurance": "oriental",
+    "zurichkotak": "kotak",
+    "kotakgeneral": "kotak",
 }
 
 
